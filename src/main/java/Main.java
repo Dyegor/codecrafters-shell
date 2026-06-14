@@ -4,14 +4,17 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        boolean shouldBeRunning = true;
-        while (shouldBeRunning) {
+        while (true) {
             System.out.print("$ ");
             String command = scanner.nextLine();
 
             if (command.equalsIgnoreCase("exit")) {
-                shouldBeRunning = false;
                 break;
+            }
+
+            if (command.startsWith("echo")) {
+                System.out.println(command.substring(5) + "\n");
+                continue;
             }
 
             System.out.println(command + ": command not found");
