@@ -13,7 +13,7 @@ public class Main {
             }
 
             if (command.startsWith("echo")) {
-                System.out.println(command.substring(5) + "\n");
+                System.out.println(command.substring(5));
                 continue;
             }
 
