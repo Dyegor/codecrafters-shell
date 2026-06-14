@@ -1,13 +1,18 @@
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        while (true) {
+
+        boolean shouldBeRunning = true;
+        while (shouldBeRunning) {
             System.out.print("$ ");
             String command = scanner.nextLine();
 
             System.out.println(command + ": command not found");
+            if (command.equalsIgnoreCase("exit")) {
+                shouldBeRunning = false;
+            }
         }
     }
 }
