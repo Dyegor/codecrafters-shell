@@ -6,6 +6,7 @@ import shell.command.impl.ExecutableCommandHandler;
 import shell.command.impl.ExitCommandHandler;
 import shell.command.impl.TypeCommandHandler;
 
+import java.io.IOException;
 import java.util.Map;
 
 public class CommandProcessor {
@@ -16,7 +17,7 @@ public class CommandProcessor {
             "echo", new EchoCommandHandler()
     );
 
-    public boolean process(String command) {
+    public boolean process(String command) throws IOException {
         CommandHandler handler = handlers.get(command.toLowerCase().substring(0, 4));
 
         if (handler == null) {

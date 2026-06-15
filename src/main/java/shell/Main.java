@@ -1,5 +1,6 @@
 package shell;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
@@ -17,6 +18,8 @@ public class Main {
                     break;
                 }
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 }
