@@ -1,0 +1,28 @@
+package shell;
+
+import shell.command.CommandHandler;
+import shell.command.impl.EchoCommandHandler;
+import shell.command.impl.ExitCommandHandler;
+import shell.command.impl.TypeCommandHandler;
+
+import java.util.Map;
+
+public class CommandProcessor {
+
+    private final Map<String, CommandHandler> handlers = Map.of(
+            "exit", new ExitCommandHandler(),
+            "type", new TypeCommandHandler(),
+            "echo", new EchoCommandHandler()
+    );
+
+    public boolean process(String command) {
+        CommandHandler handler = handlers.get(command.toLowerCase());
+
+        if (handler == null) {
+            System.out.println(command + ": command not found");
+            return true;
+        }
+
+        return handler.handle(command);
+    }
+}
