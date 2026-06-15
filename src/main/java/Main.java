@@ -24,7 +24,7 @@ public class Main {
                     continue;
                 }
 
-                System.out.println(commandName + ": command not found");
+                System.out.println(commandName + ": not found");
             }
 
             if (command.startsWith("echo")) {
