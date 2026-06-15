@@ -22,7 +22,7 @@ public class Main {
                         .anyMatch(type -> type.name().equalsIgnoreCase(commandName))) {
                     System.out.println(commandName + " is a shell builtin");
                 } else {
-                    System.out.println(commandName + ": command not found");
+                    System.out.println(commandName + ": not found");
                 }
                 continue;
             }
