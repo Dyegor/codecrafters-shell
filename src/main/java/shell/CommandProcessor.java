@@ -16,7 +16,7 @@ public class CommandProcessor {
     );
 
     public boolean process(String command) {
-        CommandHandler handler = handlers.get(command.toLowerCase());
+        CommandHandler handler = handlers.get(command.toLowerCase().substring(0, 4));
 
         if (handler == null) {
             System.out.println(command + ": command not found");
