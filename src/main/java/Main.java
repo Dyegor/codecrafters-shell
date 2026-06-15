@@ -21,10 +21,9 @@ public class Main {
                 if (Arrays.stream(BuiltinTypes.values())
                         .anyMatch(type -> type.name().equalsIgnoreCase(commandName))) {
                     System.out.println(commandName + " is a shell builtin");
-                    continue;
+                } else {
+                    System.out.println(commandName + ": command not found");
                 }
-
-                System.out.println(commandName + ": not found");
             }
 
             if (command.startsWith("echo")) {
