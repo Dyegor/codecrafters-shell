@@ -2,6 +2,7 @@ package shell;
 
 import shell.command.CommandHandler;
 import shell.command.impl.EchoCommandHandler;
+import shell.command.impl.ExecutableCommandHandler;
 import shell.command.impl.ExitCommandHandler;
 import shell.command.impl.TypeCommandHandler;
 
@@ -19,8 +20,7 @@ public class CommandProcessor {
         CommandHandler handler = handlers.get(command.toLowerCase().substring(0, 4));
 
         if (handler == null) {
-            System.out.println(command + ": command not found");
-            return true;
+            handler = new ExecutableCommandHandler();
         }
 
         return handler.handle(command);
